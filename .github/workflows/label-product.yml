@@ -1,4 +1,5 @@
-# Pone la etiqueta del producto que eligió quien abrió el issue (el campo «Product» de los formularios).
+# Pone la etiqueta del producto que eligió quien abrió el issue (el campo «Product» de los formularios) y
+# `blocks-implementation` si dijo que le traba una implementación en curso (el campo «How much does it affect you?»).
 name: Label product
 on:
   issues:
@@ -15,6 +16,11 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
         run: |
           product=$(printf '%s\n' "$BODY" | awk '/^### Product/{getline; getline; print; exit}')
+          urgency=$(printf '%s\n' "$BODY" | awk '/^### How much does it affect you/{getline; getline; print; exit}')
+          case "$urgency" in
+            "It blocks an implementation"*) gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --add-label blocks-implementation ;;
+            *) gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label blocks-implementation >/dev/null 2>&1 || true ;;
+          esac
           case "$product" in
             "Nouter SOR"*) label=product:sor ;;
             "Nouter Platform"*) label=product:platform ;;

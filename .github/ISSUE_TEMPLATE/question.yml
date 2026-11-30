@@ -47,3 +47,25 @@ body:
     attributes:
       label: What did you read, and what was missing? / ¿Qué leíste y qué no encontraste?
       description: Links to the pages you checked. / Los links de lo que leíste.
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How much does it affect you? / ¿Cuánto te afecta?
+      options:
+        - It blocks an implementation in progress / Traba una implementación en curso
+        - Needed for a planned implementation / Hace falta para una implementación planeada
+        - It would help, no deadline / Ayudaría, sin fecha
+    validations:
+      required: true
+  - type: input
+    id: needed_by
+    attributes:
+      label: When do you need it? / ¿Para cuándo lo necesitás?
+      description: A date (2027-01-15) or «no date». It tells us your deadline; it is not a commitment from us. / Una fecha (2027-01-15) o «sin fecha». Nos dice tu plazo; no es un compromiso nuestro.
+    validations:
+      required: true
+  - type: textarea
+    id: why_date
+    attributes:
+      label: Why that date? / ¿Por qué esa fecha?
+      description: For example, a go-live or a project milestone. **Do not name the customer.** / Por ejemplo, una salida a producción o un hito del proyecto. **No nombres al cliente.**
