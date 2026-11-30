@@ -26,4 +26,6 @@ This repository is public and is the product feedback channel for Nouter, Nouter
 - Pick the product: `Nouter (workspaces)`, `Nouter SOR (Agentic System of Record)`, `Nouter Platform` or `This feedback channel / Este canal de feedback`.
 - **Remove every customer detail before writing:** names, emails, workspace or tenant names, record contents, secrets,
   tokens, internal URLs. Describe the shape of the data, not the data.
+- Ask the person **when they need it and why** (for example, a go-live), and fill the urgency, date and reason fields.
+  Never name the customer: say «a customer go-live», not who.
 - One bug or one feature per issue, in English or Spanish, with the person's approval before you submit it.

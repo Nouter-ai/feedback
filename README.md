@@ -40,6 +40,7 @@ The team of each product reviews it, usually within 5 business days, and labels 
 |---|---|
 | `product:nouter`, `product:sor`, `product:platform`, `product:feedback` | The product, or this channel (set from the form). / El producto, o este canal. |
 | `bug`, `enhancement`, `question` | Bug, feature or question. / Error, funcionalidad o pregunta. |
+| `blocks-implementation` | The reporter says it blocks an implementation in progress (from the form). / Quien lo abrió dice que le traba una implementación en curso. |
 | `accepted` | It will be worked on. / Se va a hacer. |
 | `in-progress` | Work on it started. / Se está haciendo. |
 | `version-pending` | Done; the team is adding the version that includes it. / Resuelto; el equipo suma la versión que lo trae. |
@@ -49,6 +50,8 @@ The team of each product reviews it, usually within 5 business days, and labels 
 | `possible-duplicate`, `possible-implementation`, `possible-sensitive-data` | Set by the automatic pass; the team confirms. / Las pone la pasada automática; el equipo confirma. |
 
 ### When it arrives / Cuándo llega
+
+Every form asks **when you need it and why**. It helps us prioritize; it is not a commitment that it will be done by then. / Cada formulario pregunta **para cuándo lo necesitás y por qué**. Nos ayuda a priorizar; no es un compromiso de tenerlo para esa fecha.
 
 An accepted request without a milestone has no date yet. When it gets one, the **milestone** (a month, like `2026-12`) is the estimated date: an estimate, not a promise. Every change is announced in the issue, so subscribing to it is enough: the estimated date, its changes, when work starts and, when it is closed, the version that includes it with its release notes. [Milestones](https://github.com/Nouter-ai/feedback/milestones) show everything planned per month.
 
