@@ -57,6 +57,14 @@ const FIELD = {
   who: "Who else needs it (the kind of company or category) / Quién más lo necesita",
 };
 
+/** Lo que se le puede pedir a cada tipo de issue: a un error, cómo reproducirlo; a una funcionalidad, el problema y a quién sirve. */
+export function forKind(v, labels) {
+  if (v.verdict !== "needs-info") return v;
+  const allowed = labels.includes("bug") ? ["steps", "expected", "where"] : labels.includes("enhancement") ? ["problem", "who"] : MISSING;
+  const missing = v.missing.filter((m) => allowed.includes(m));
+  return missing.length ? { ...v, missing } : { verdict: "ok", duplicate_of: null, missing: [] };
+}
+
 /** Qué etiqueta y qué comentario de plantilla corresponden. Nunca cierra ni saca `triage`: decide el equipo. */
 export function decide(v) {
   switch (v.verdict) {
@@ -91,11 +99,13 @@ async function main() {
   const r = await fetch(`${process.env.TRIAGE_URL}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.TRIAGE_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: process.env.TRIAGE_MODEL, temperature: 0, max_tokens: 200, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(issue, existing) }] }),
+    body: JSON.stringify({ model: process.env.TRIAGE_MODEL, temperature: 0, max_tokens: 2000, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(issue, existing) }] }),
   });
   if (!r.ok) throw new Error(`modelo: ${r.status}`);
-  const raw = (await r.json()).choices?.[0]?.message?.content ?? "";
-  const v = parseVerdict(raw, existing.map((i) => i.number));
+  // El modelo razona antes de contestar: con poco max_tokens corta sin contenido (finish_reason "length") y queda "ok".
+  const choice = (await r.json()).choices?.[0];
+  console.log(`fin: ${choice?.finish_reason}`);
+  const v = forKind(parseVerdict(choice?.message?.content ?? "", existing.map((i) => i.number)), issue.labels.map((l) => l.name));
   console.log(`veredicto: ${JSON.stringify(v)}`);
   const d = decide(v);
   if (!d) return;

@@ -40,3 +40,11 @@ test("userPrompt encierra el issue y lista los existentes", () => {
   assert.match(p, /#2: Otro/);
   assert.match(p, /<issue>\nTitle: T\n\nB\n<\/issue>/);
 });
+
+test("forKind: a un error no se le pide el problema, y si no queda nada que pedir no hace nada", async () => {
+  const { forKind } = await import("./triage.mjs");
+  const v = { verdict: "needs-info", duplicate_of: null, missing: ["steps", "problem"] };
+  assert.deepEqual(forKind(v, ["bug"]).missing, ["steps"]);
+  assert.equal(forKind({ ...v, missing: ["steps"] }, ["enhancement"]).verdict, "ok");
+  assert.deepEqual(forKind(v, []).missing, ["steps", "problem"]);
+});
