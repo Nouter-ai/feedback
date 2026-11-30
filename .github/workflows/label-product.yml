@@ -1,0 +1,25 @@
+# Pone la etiqueta del producto que eligió quien abrió el issue (el campo «Product» de los formularios).
+name: Label product
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          product=$(printf '%s\n' "$BODY" | awk '/^### Product/{getline; getline; print; exit}')
+          case "$product" in
+            "Nouter SOR"*) label=product:sor ;;
+            "Nouter Platform"*) label=product:platform ;;
+            "Nouter (workspaces)"*) label=product:nouter ;;
+            *) exit 0 ;;
+          esac
+          gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label product:nouter,product:sor,product:platform >/dev/null 2>&1 || true
+          gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --add-label "$label"

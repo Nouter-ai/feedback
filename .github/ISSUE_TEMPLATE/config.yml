@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / Vulnerabilidad de seguridad
+    url: https://github.com/Nouter-ai/feedback/security/advisories/new
+    about: Report it privately, never in a public issue. / Reportala en privado, nunca en un issue público.
+  - name: Help with your account or your implementation / Ayuda con tu cuenta o tu implementación
+    url: mailto:hello@nouter.ai
+    about: Anything about a specific customer, workspace or project goes here, not to a public issue. / Lo de un cliente, un espacio o un proyecto concreto va por acá.
+  - name: Documentation / Documentación
+    url: https://nouter.ai/help
+    about: How each product works. / Cómo funciona cada producto.

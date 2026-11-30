@@ -1,0 +1,72 @@
+name: Bug report / Error
+description: Something in Nouter, Nouter SOR or Nouter Platform does not work as documented. / Algo no funciona como dice la documentación.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. **Do not include customer data, secrets, emails, workspace names or screenshots with real data.**
+        Este repositorio es público. **No incluyas datos de clientes, secretos, mails, nombres de espacios ni capturas con datos reales.**
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you open it / Antes de abrirlo
+      options:
+        - label: I searched the existing issues and this is not a duplicate. / Busqué en los issues y no está repetido.
+          required: true
+        - label: This issue reports a single bug. / Este issue reporta un solo error.
+          required: true
+        - label: It contains no customer data, secrets or personal information. / No tiene datos de clientes, secretos ni datos personales.
+          required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / Producto
+      options:
+        - Nouter (workspaces)
+        - Nouter SOR (Agentic System of Record)
+        - Nouter Platform
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / ¿Qué pasa?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen? / ¿Qué tendría que pasar?
+      description: If the documentation says it, link it. / Si lo dice la documentación, poné el link.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Pasos para reproducirlo
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error messages / Mensajes de error
+      description: Remove any customer data before pasting. / Sacá los datos de clientes antes de pegar.
+      render: shell
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Did it work before? / ¿Antes funcionaba?
+      options:
+        - "No / No sé"
+        - "Yes / Sí"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where (screen, API endpoint, SDK or tool, and version if any) / Dónde (pantalla, endpoint, SDK o herramienta, y versión si tiene)

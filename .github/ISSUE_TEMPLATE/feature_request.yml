@@ -1,0 +1,55 @@
+name: Feature request / Funcionalidad
+description: A capability that a product of its category is expected to have and is missing. / Una funcionalidad que falta en el producto.
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nouter is a product.** We take requests that serve every customer of a category, for example a typical CRM or LMS capability.
+        What only one customer needs belongs to that customer's implementation (configuration, a connector, a skill or code of the project), not here.
+
+        **Nouter es un producto.** Tomamos pedidos que sirven a todos los clientes de una categoría, por ejemplo algo típico de un CRM o un LMS.
+        Lo que necesita un solo cliente va en la implementación de ese cliente (configuración, un conector, una skill o código del proyecto), no acá.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you open it / Antes de abrirlo
+      options:
+        - label: I searched the existing issues and this is not a duplicate. / Busqué en los issues y no está repetido.
+          required: true
+        - label: This request is about the product, not about one customer's implementation. / Este pedido es del producto, no de la implementación de un cliente.
+          required: true
+        - label: It contains no customer data, secrets or personal information. / No tiene datos de clientes, secretos ni datos personales.
+          required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / Producto
+      options:
+        - Nouter (workspaces)
+        - Nouter SOR (Agentic System of Record)
+        - Nouter Platform
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve? / ¿Qué problema resuelve?
+      description: Describe the need, not only the solution. / Contá la necesidad, no solo la solución.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who else needs it? / ¿Quién más lo necesita?
+      description: The kind of company or the category (CRM, LMS, HR…), without naming customers. / El tipo de empresa o la categoría, sin nombrar clientes.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you expect it to work? / ¿Cómo esperarías que funcione?
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What do you do today instead? / ¿Qué hacés hoy en su lugar?
