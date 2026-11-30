@@ -1,0 +1,30 @@
+# Clasifica cada issue nuevo con una sola llamada al gateway de Nouter, sin herramientas: etiquetas de una lista cerrada
+# y comentarios de plantilla (scripts/triage.mjs). El texto del issue nunca entra en un `run:`: el script lo lee por la API.
+name: Triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: triage-${{ github.event.issue.number }}
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/triage.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          TRIAGE_KEY: ${{ secrets.FEEDBACK_TRIAGE_KEY }}
+          TRIAGE_URL: ${{ vars.FEEDBACK_TRIAGE_URL }}
+          TRIAGE_MODEL: ${{ vars.FEEDBACK_TRIAGE_MODEL }}

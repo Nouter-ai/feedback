@@ -1,0 +1,25 @@
+# El barrido de needs-info (scripts/sweep.mjs), sin modelo. Va con schedule: de GitHub, no con el reloj de CI de Nouter,
+# porque no necesita hora exacta: un atraso de horas no cambia nada.
+name: Sweep
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/sweep.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
