@@ -17,7 +17,18 @@ This repository is public and is the product feedback channel for Nouter, Nouter
 - It is a security vulnerability. Use the private report at https://github.com/Nouter-ai/feedback/security/advisories/new.
 - It is about an account, billing or access. Point the person to hello@nouter.ai.
 - An issue already exists. Search first (`gh issue list -R Nouter-ai/feedback --search "<words>" --state all`) and add
-  a 👍 reaction or a comment with new information instead.
+  a 👍 reaction or a comment with new information instead. When you weigh an issue, its priority is the 👍 count plus the
+  number in the bot comment «Votes from Nouter's tools: N».
+
+## If the person cannot use GitHub here
+
+A company-managed GitHub account (Enterprise Managed User) can read this repository but cannot open issues, comment or
+react: `gh` fails with a permission error. Then:
+
+- If the Nouter product you are working in has a feedback command, use it: it searches for duplicates, opens the issue,
+  votes and comments through `nouter-feedback[bot]`, with the same forms and checks.
+- Otherwise, suggest a personal GitHub account, or write the issue text for the person to send to hello@nouter.ai.
+- Never post with an account that is not the person's own.
 
 ## When you open one
 

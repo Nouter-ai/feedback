@@ -25,7 +25,7 @@ Report bugs and request features for the three Nouter products. / Reportá error
 ## Rules / Reglas
 
 1. **This repository is public.** No customer data, secrets, emails, workspace names or screenshots with real data. We delete issues that have them. / **Este repositorio es público.** Sin datos de clientes, secretos, mails, nombres de espacios ni capturas con datos reales. Borramos los issues que los tengan.
-2. **Search first**, and add a 👍 to an existing issue instead of opening a new one. We use the 👍 count to prioritize. / **Buscá primero** y sumá un 👍 al issue que ya existe en vez de abrir otro. Priorizamos por la cantidad de 👍.
+2. **Search first**, and add a 👍 to an existing issue instead of opening a new one. We prioritize by 👍 plus the votes from Nouter's tools ([below](#from-nouters-tools--desde-las-herramientas-de-nouter)). / **Buscá primero** y sumá un 👍 al issue que ya existe en vez de abrir otro. Priorizamos por los 👍 más los votos de las herramientas de Nouter ([abajo](#from-nouters-tools--desde-las-herramientas-de-nouter)).
 3. **One bug or one feature per issue.** / **Un error o una funcionalidad por issue.**
 4. **English or Spanish.** / **En inglés o en español.**
 5. Be respectful: [Code of Conduct](CODE_OF_CONDUCT.md). / Con respeto: [código de conducta](CODE_OF_CONDUCT.md).
@@ -62,6 +62,20 @@ Un pedido aceptado sin milestone todavía no tiene fecha. Cuando la tiene, el **
 [Enterprise Managed User](https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts) accounts can read this repository but cannot open issues, comment or react outside their company. Until Nouter's own feedback command is available, use a personal GitHub account (what GitHub recommends) or write to hello@nouter.ai and we open the issue for you.
 
 Las cuentas [administradas por la empresa (EMU)](https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts) pueden leer este repositorio, pero no abrir issues, comentar ni reaccionar fuera de su empresa. Hasta que esté el comando de feedback de Nouter, usá una cuenta personal de GitHub (lo que recomienda GitHub) o escribí a hello@nouter.ai y abrimos el issue por vos.
+
+## From Nouter's tools / Desde las herramientas de Nouter
+
+Nouter's own tools can open issues, vote and comment here for people who cannot use GitHub. What they send goes through the same forms and the same sensitive-data check, and GitHub shows it as written by `nouter-feedback[bot]`:
+
+- **Issues and comments** end with `Sent via <tool> · ref <code>`. The `ref` is an opaque code that lets the same person follow their requests; it does not say who they are.
+- **Votes** are counted in one comment per issue, kept up to date by the bot: «Votes from Nouter's tools: N». Each person votes once per issue.
+- **Priority** counts the 👍 on the issue plus those votes.
+
+Las herramientas de Nouter pueden abrir issues, votar y comentar acá por quienes no pueden usar GitHub. Lo que mandan pasa por los mismos formularios y la misma revisión de datos sensibles, y GitHub lo muestra como escrito por `nouter-feedback[bot]`:
+
+- **Los issues y los comentarios** terminan con `Sent via <herramienta> · ref <código>`. La `ref` es un código opaco que le permite a la misma persona seguir sus pedidos; no dice quién es.
+- **Los votos** se cuentan en un comentario por issue que el bot mantiene al día: «Votes from Nouter's tools: N». Cada persona vota una vez por issue.
+- **La prioridad** suma los 👍 del issue y esos votos.
 
 Pull requests are not accepted here: the only code is the repository's own automation. / No se aceptan pull requests: el único código es la automatización del repositorio.
 
