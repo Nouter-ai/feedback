@@ -31,7 +31,9 @@ Report bugs and request features for the three Nouter products. / Reportá error
 
 ## What happens next / Qué pasa después
 
-Every new issue gets the `triage` label. The team of each product reviews it, usually within 5 business days, and labels it:
+Every new issue gets the `triage` label. An automatic first pass may ask for missing details or flag a possible duplicate, a possible implementation topic or possible sensitive data; it never closes an issue. / Una primera pasada automática puede pedir lo que falta o marcar un posible duplicado, un posible tema de implementación o posibles datos sensibles; nunca cierra un issue.
+
+The team of each product reviews it, usually within 5 business days, and labels it:
 
 | Label | Meaning / Significado |
 |---|---|
@@ -41,8 +43,9 @@ Every new issue gets the `triage` label. The team of each product reviews it, us
 | `needs-info` | We need more detail; closed after 14 days without an answer. / Falta información; se cierra a los 14 días sin respuesta. |
 | `implementation` | It belongs to a customer's implementation, not the product; closed with an explanation. / Es de la implementación de un cliente; se cierra con una explicación. |
 | `duplicate`, `wontfix` | Closed with a link or a reason. / Se cierra con el link o el motivo. |
+| `possible-duplicate`, `possible-implementation`, `possible-sensitive-data` | Set by the automatic pass; the team confirms. / Las pone la pasada automática; el equipo confirma. |
 
-Pull requests are not accepted here: this repository has no code. / No se aceptan pull requests: este repositorio no tiene código.
+Pull requests are not accepted here: the only code is the repository's own automation. / No se aceptan pull requests: el único código es la automatización del repositorio.
 
 ## For AI agents / Para agentes de IA
 
