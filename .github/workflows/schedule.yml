@@ -1,6 +1,8 @@
 # La fecha estimada y la versión de cada pedido (scripts/schedule.mjs, issue #59): un comentario cuando cambia el
 # milestone o empieza el trabajo, y `version-pending` al cerrar un `accepted` sin decir en qué versión salió.
 # El texto del issue o del comentario nunca entra en un `run:`: va por env y el script lo lee como dato.
+# Sin `concurrency:`: con un grupo por issue, GitHub cancela el evento en espera cuando llegan dos juntos (un milestone y
+# una etiqueta) y se pierde un aviso. demilestoned mira el estado actual, así que el orden no importa.
 name: Schedule
 on:
   issues:
@@ -10,8 +12,6 @@ on:
 permissions:
   issues: write
   contents: read
-concurrency:
-  group: schedule-${{ github.event.issue.number }}
 jobs:
   schedule:
     if: github.event_name == 'issues' || contains(github.event.issue.labels.*.name, 'version-pending')
