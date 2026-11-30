@@ -1,0 +1,49 @@
+name: Question / Pregunta
+description: How something works or who does what, when the documentation does not say it. / Cómo funciona algo o quién hace qué, cuando la documentación no lo dice.
+labels: ["question", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Answered questions stay public so the next person finds them, and we move the answer to the documentation when it belongs there.
+        **Questions about one customer's project, account or billing** go to hello@nouter.ai, not here.
+
+        Las preguntas respondidas quedan públicas para que las encuentre el siguiente, y pasamos la respuesta a la documentación cuando corresponde.
+        **Las preguntas sobre el proyecto de un cliente, una cuenta o la facturación** van a hello@nouter.ai, no acá.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you open it / Antes de abrirlo
+      options:
+        - label: I searched the existing issues and the documentation. / Busqué en los issues y en la documentación.
+          required: true
+        - label: It contains no customer data, secrets or personal information. / No tiene datos de clientes, secretos ni datos personales.
+          required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / Producto
+      options:
+        - Nouter (workspaces)
+        - Nouter SOR (Agentic System of Record)
+        - Nouter Platform
+        - This feedback channel / Este canal de feedback
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do? / ¿Qué querés hacer?
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / Tu pregunta
+    validations:
+      required: true
+  - type: textarea
+    id: read
+    attributes:
+      label: What did you read, and what was missing? / ¿Qué leíste y qué no encontraste?
+      description: Links to the pages you checked. / Los links de lo que leíste.

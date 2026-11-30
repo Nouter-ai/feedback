@@ -21,9 +21,9 @@ This repository is public and is the product feedback channel for Nouter, Nouter
 
 ## When you open one
 
-- Use the forms (`bug_report.yml` or `feature_request.yml`); blank issues are disabled. With `gh`, fill the same sections
+- Use the forms (`bug_report.yml`, `feature_request.yml` or `question.yml`); blank issues are disabled. With `gh`, fill the same sections
   the form has: `### Product`, then the other headings, in the same order.
-- Pick the product: `Nouter (workspaces)`, `Nouter SOR (Agentic System of Record)` or `Nouter Platform`.
+- Pick the product: `Nouter (workspaces)`, `Nouter SOR (Agentic System of Record)`, `Nouter Platform` or `This feedback channel / Este canal de feedback`.
 - **Remove every customer detail before writing:** names, emails, workspace or tenant names, record contents, secrets,
   tokens, internal URLs. Describe the shape of the data, not the data.
 - One bug or one feature per issue, in English or Spanish, with the person's approval before you submit it.
