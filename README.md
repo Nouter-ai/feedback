@@ -14,6 +14,7 @@ Report bugs and request features for the three Nouter products. / Reportá error
 
 - **Bugs:** something that does not work as documented. / **Errores:** algo que no funciona como dice la documentación.
 - **Features:** a capability that a product of its category is expected to have. A typical CRM, LMS or HR capability is welcome. / **Funcionalidades:** algo que se espera de un producto de su categoría. Algo típico de un CRM, un LMS o RR. HH. es bienvenido.
+- **Questions:** how something works or who does what, when the documentation does not say it. / **Preguntas:** cómo funciona algo o quién hace qué, cuando la documentación no lo dice.
 
 ## What does not go here / Qué no va acá
 
@@ -37,13 +38,27 @@ The team of each product reviews it, usually within 5 business days, and labels 
 
 | Label | Meaning / Significado |
 |---|---|
-| `product:nouter`, `product:sor`, `product:platform` | The product (set from the form). / El producto. |
-| `bug`, `enhancement` | Bug or feature. / Error o funcionalidad. |
-| `accepted` | It will be worked on; no date promised. / Se va a hacer, sin fecha prometida. |
+| `product:nouter`, `product:sor`, `product:platform`, `product:feedback` | The product, or this channel (set from the form). / El producto, o este canal. |
+| `bug`, `enhancement`, `question` | Bug, feature or question. / Error, funcionalidad o pregunta. |
+| `accepted` | It will be worked on. / Se va a hacer. |
+| `in-progress` | Work on it started. / Se está haciendo. |
+| `version-pending` | Done; the team is adding the version that includes it. / Resuelto; el equipo suma la versión que lo trae. |
 | `needs-info` | We need more detail; closed after 14 days without an answer. / Falta información; se cierra a los 14 días sin respuesta. |
 | `implementation` | It belongs to a customer's implementation, not the product; closed with an explanation. / Es de la implementación de un cliente; se cierra con una explicación. |
 | `duplicate`, `wontfix` | Closed with a link or a reason. / Se cierra con el link o el motivo. |
 | `possible-duplicate`, `possible-implementation`, `possible-sensitive-data` | Set by the automatic pass; the team confirms. / Las pone la pasada automática; el equipo confirma. |
+
+### When it arrives / Cuándo llega
+
+An accepted request without a milestone has no date yet. When it gets one, the **milestone** (a month, like `2026-12`) is the estimated date: an estimate, not a promise. Every change is announced in the issue, so subscribing to it is enough: the estimated date, its changes, when work starts and, when it is closed, the version that includes it with its release notes. [Milestones](https://github.com/Nouter-ai/feedback/milestones) show everything planned per month.
+
+Un pedido aceptado sin milestone todavía no tiene fecha. Cuando la tiene, el **milestone** (un mes, como `2026-12`) es la fecha estimada: una estimación, no una promesa. Cada cambio se avisa en el issue, así que alcanza con suscribirse: la fecha estimada, sus cambios, cuándo empieza el trabajo y, al cerrarlo, la versión que lo trae con sus notas. Los [milestones](https://github.com/Nouter-ai/feedback/milestones) muestran lo planeado de cada mes.
+
+## If your GitHub account is managed by your company (EMU) / Si tu cuenta de GitHub la administra tu empresa (EMU)
+
+[Enterprise Managed User](https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts) accounts can read this repository but cannot open issues, comment or react outside their company. Until Nouter's own feedback command is available, use a personal GitHub account (what GitHub recommends) or write to hello@nouter.ai and we open the issue for you.
+
+Las cuentas [administradas por la empresa (EMU)](https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts) pueden leer este repositorio, pero no abrir issues, comentar ni reaccionar fuera de su empresa. Hasta que esté el comando de feedback de Nouter, usá una cuenta personal de GitHub (lo que recomienda GitHub) o escribí a hello@nouter.ai y abrimos el issue por vos.
 
 Pull requests are not accepted here: the only code is the repository's own automation. / No se aceptan pull requests: el único código es la automatización del repositorio.
 

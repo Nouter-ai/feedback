@@ -19,7 +19,8 @@ jobs:
             "Nouter SOR"*) label=product:sor ;;
             "Nouter Platform"*) label=product:platform ;;
             "Nouter (workspaces)"*) label=product:nouter ;;
+            "This feedback channel"*) label=product:feedback ;;
             *) exit 0 ;;
           esac
-          gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label product:nouter,product:sor,product:platform >/dev/null 2>&1 || true
+          gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label product:nouter,product:sor,product:platform,product:feedback >/dev/null 2>&1 || true
           gh issue edit "$NUMBER" -R "$GITHUB_REPOSITORY" --add-label "$label"

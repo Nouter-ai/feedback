@@ -29,6 +29,7 @@ body:
         - Nouter (workspaces)
         - Nouter SOR (Agentic System of Record)
         - Nouter Platform
+        - This feedback channel / Este canal de feedback
     validations:
       required: true
   - type: textarea

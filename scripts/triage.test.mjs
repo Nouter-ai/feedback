@@ -47,4 +47,5 @@ test("forKind: a un error no se le pide el problema, y si no queda nada que pedi
   assert.deepEqual(forKind(v, ["bug"]).missing, ["steps"]);
   assert.equal(forKind({ ...v, missing: ["steps"] }, ["enhancement"]).verdict, "ok");
   assert.deepEqual(forKind(v, []).missing, ["steps", "problem"]);
+  assert.equal(forKind(v, ["question"]).verdict, "ok");
 });
