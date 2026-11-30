@@ -91,7 +91,7 @@ async function main() {
   const r = await fetch(`${process.env.TRIAGE_URL}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.TRIAGE_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: process.env.TRIAGE_MODEL, temperature: 0, max_tokens: 200, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(issue, existing) }] }),
+    body: JSON.stringify({ model: process.env.TRIAGE_MODEL, temperature: 0, max_tokens: 200, response_format: { type: "json_object" }, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: userPrompt(issue, existing) }] }),
   });
   if (!r.ok) throw new Error(`modelo: ${r.status}`);
   const raw = (await r.json()).choices?.[0]?.message?.content ?? "";
