@@ -17,7 +17,7 @@ export function sanitize(text) {
 }
 
 export const SYSTEM = `You triage issues of the public feedback repository of Nouter, a software company with three products:
-Nouter (workspaces where people work with AI agents), Nouter SOR (an agentic system of record) and Nouter Platform (a developer platform: API, SDK, console).
+Nouter Work (workspaces where people work with AI agents), Nouter SOR (an agentic system of record) and Nouter Platform (a developer platform: API, SDK, console).
 Rules of the repository:
 - Only bugs of the product, features that serve every customer of a category (a typical CRM, LMS or HR capability is fine),
   and questions about how a product or this channel works.
