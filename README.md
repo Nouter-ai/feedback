@@ -4,7 +4,7 @@ Report bugs and request features for the three Nouter products. / Reportá error
 
 | Product / Producto | What it is / Qué es |
 |---|---|
-| **Nouter** | The workspaces where people and agents work together. / Los espacios de trabajo donde las personas trabajan con agentes. |
+| **Nouter Work** | The workspaces where people and agents work together. / Los espacios de trabajo donde las personas trabajan con agentes. |
 | **Nouter SOR** | The Agentic System of Record. / El sistema de registro agéntico. |
 | **Nouter Platform** | The developer platform: API, SDK and console. / La plataforma para desarrolladores: API, SDK y consola. |
 
@@ -38,7 +38,7 @@ The team of each product reviews it, usually within 5 business days, and labels 
 
 | Label | Meaning / Significado |
 |---|---|
-| `product:nouter`, `product:sor`, `product:platform`, `product:feedback` | The product, or this channel (set from the form). / El producto, o este canal. |
+| `product:nouter-work`, `product:sor`, `product:platform`, `product:feedback` | The product, or this channel (set from the form). / El producto, o este canal. |
 | `bug`, `enhancement`, `question` | Bug, feature or question. / Error, funcionalidad o pregunta. |
 | `blocks-implementation` | The reporter says it blocks an implementation in progress (from the form). / Quien lo abrió dice que le traba una implementación en curso. |
 | `accepted` | It will be worked on. / Se va a hacer. |

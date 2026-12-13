@@ -24,7 +24,7 @@ body:
     attributes:
       label: Product / Producto
       options:
-        - Nouter (workspaces)
+        - Nouter Work
         - Nouter SOR (Agentic System of Record)
         - Nouter Platform
         - This feedback channel / Este canal de feedback
