@@ -61,9 +61,9 @@ body:
     id: needed_by
     attributes:
       label: When do you need it? / ¿Para cuándo lo necesitás?
-      description: A date (2027-01-15) or «no date». It tells us your deadline; it is not a commitment from us. / Una fecha (2027-01-15) o «sin fecha». Nos dice tu plazo; no es un compromiso nuestro.
+      description: A date (2027-01-15) or «no date». It tells us your deadline; it is not a commitment from us. Required unless the urgency is «It would help, no deadline». / Una fecha (2027-01-15) o «sin fecha». Nos dice tu plazo; no es un compromiso nuestro. Obligatorio salvo con «Ayudaría, sin fecha».
     validations:
-      required: true
+      required: false
   - type: textarea
     id: why_date
     attributes:
